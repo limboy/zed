@@ -2342,6 +2342,20 @@ extern "C" fn reset_cursor_rects(this: &Object, _: Sel) {
             CursorStyle::DragLink => msg_send![class!(NSCursor), dragLinkCursor],
             CursorStyle::DragCopy => msg_send![class!(NSCursor), dragCopyCursor],
             CursorStyle::ContextualMenu => msg_send![class!(NSCursor), contextualMenuCursor],
+            // `zoomInCursor` is public from macOS 15; earlier releases only
+            // ship the private `_zoomInCursor`.
+            CursorStyle::ZoomIn => {
+                let class = class!(NSCursor);
+                let public: BOOL = msg_send![class, respondsToSelector: sel!(zoomInCursor)];
+                let private: BOOL = msg_send![class, respondsToSelector: sel!(_zoomInCursor)];
+                if public == YES {
+                    msg_send![class, zoomInCursor]
+                } else if private == YES {
+                    msg_send![class, _zoomInCursor]
+                } else {
+                    msg_send![class, pointingHandCursor]
+                }
+            }
         };
 
         let bounds = NSView::bounds(this as *const Object as id);

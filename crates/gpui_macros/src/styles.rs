@@ -208,6 +208,13 @@ pub fn cursor_style_methods(input: TokenStream) -> TokenStream {
             self
         }
 
+        /// Sets cursor style when hovering over an element to `zoom-in`.
+        /// [Docs](https://tailwindcss.com/docs/cursor)
+        #visibility fn cursor_zoom_in(mut self) -> Self {
+            self.style().mouse_cursor = Some(gpui::CursorStyle::ZoomIn);
+            self
+        }
+
         /// Sets cursor style when hovering over an element to `crosshair`.
         /// [Docs](https://tailwindcss.com/docs/cursor)
         #visibility fn cursor_crosshair(mut self) -> Self {
